@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Limited Time Offer</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f0f0f0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .card-wrapper {
+      padding: 3px;
+      border-radius: 22px;
+      background: linear-gradient(160deg, #FF6B00, #FF4081, #FF0055);
+      box-shadow: 0 8px 32px rgba(255, 80, 80, 0.18);
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 28px 24px 24px 24px;
+      width: 340px;
+    }
+
+    /* ---- HEADER ---- */
+    .offer-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: #111;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    /* ---- COUNTDOWN ---- */
+    .countdown {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .time-digit {
+      position: relative;
+      width: 46px;
+      height: 56px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #2a2a2a 0%, #222222 49.9%, #282828 50%, #303030 100%);
+      box-shadow:
+        0 4px 10px rgba(0,0,0,0.45),
+        inset 0 1px 0 rgba(255,255,255,0.07);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      font-weight: 600;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: #ffffff;
+      letter-spacing: 0;
+      border: 1px solid #1a1a1a;
+    }
+
+    /* The horizontal split line in the middle */
+    .time-digit::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 1px;
+      background: rgba(0,0,0,0.6);
+      box-shadow: 0 0.5px 0 rgba(255,255,255,0.06);
+      z-index: 2;
+    }
+
+    .time-digit span {
+      position: relative;
+      z-index: 3;
+    }
+
+    .time-colon {
+      font-size: 34px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin: 0 1px;
+      line-height: 1;
+      padding-bottom: 4px;
+    }
+
+    /* ---- SAVINGS BADGE ---- */
+    .savings-badge {
+      background: #e8fbe8;
+      border: 1.5px solid #b2e8b2;
+      border-radius: 50px;
+      padding: 8px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .savings-dot {
+      width: 10px;
+      height: 10px;
+      background: #2db82d;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .savings-text {
+      color: #1a8a1a;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    /* ---- DIVIDER ---- */
+    .divider {
+      border: none;
+      border-top: 1.5px solid #e8e8e8;
+      margin: 16px 0;
+    }
+
+    /* ---- FEATURES ---- */
+    .features {
+      list-style: none;
+      margin-bottom: 10px;
+    }
+
+    .features li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      color: #222;
+      margin-bottom: 9px;
+      font-weight: 500;
+    }
+
+    .features li:last-child {
+      margin-bottom: 0;
+    }
+
+    .check {
+      color: #2db82d;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    /* ---- SECURE CHECKOUT ---- */
+    .secure-checkout {
+      font-size: 24px;
+      font-weight: 800;
+      color: #111;
+      margin: 14px 0 4px 0;
+    }
+
+    /* ---- PAY WITH ---- */
+    .pay-label {
+      font-size: 17px;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 12px;
+    }
+
+    .payment-icons {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .payment-chip {
+      border: 1.5px solid #ddd;
+      border-radius: 10px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      flex: 1;
+      height: 46px;
+    }
+
+    /* VISA */
+    .visa-text {
+      font-size: 18px;
+      font-weight: 900;
+      color: #1a1f71;
+      font-family: 'Arial', sans-serif;
+      letter-spacing: -0.5px;
+      font-style: italic;
+    }
+
+    /* Mastercard */
+    .mc-circles {
+      position: relative;
+      width: 38px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+    }
+
+    .mc-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      position: absolute;
+    }
+
+    .mc-red {
+      background: #eb001b;
+      left: 0;
+    }
+
+    .mc-orange {
+      background: #f79e1b;
+      right: 0;
+    }
+
+    .mc-overlap {
+      background: #ff5f00;
+      left: 8px;
+      z-index: 1;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      clip-path: polygon(40% 0%, 60% 0%, 60% 100%, 40% 100%);
+    }
+
+    /* UPI */
+    .upi-wrap {
+      display: flex;
+      align-items: center;
+      gap: 1px;
+    }
+
+    .upi-text {
+      font-size: 17px;
+      font-weight: 900;
+      color: #4a4a4a;
+      letter-spacing: -0.5px;
+      font-style: italic;
+    }
+
+    .upi-arrow {
+      width: 0;
+      height: 0;
+      border-top: 7px solid transparent;
+      border-bottom: 7px solid transparent;
+      border-left: 11px solid #097939;
+      margin-left: 2px;
+    }
+
+    /* Paytm */
+    .paytm-text {
+      font-size: 16px;
+      font-weight: 800;
+      color: #002970;
+      letter-spacing: -0.3px;
+    }
+
+    .paytm-m {
+      color: #00b9f1;
+    }
+
+    /* ---- NO HIDDEN CHARGES ---- */
+    .no-hidden {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 4px 0 16px 0;
+    }
+
+    .green-check-circle {
+      width: 22px;
+      height: 22px;
+      background: #2db82d;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .green-check-circle svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .no-hidden-text {
+      font-size: 20px;
+      font-weight: 800;
+      color: #111;
+    }
+
+    /* ---- CTA BUTTON ---- */
+    .cta-btn {
+      width: 100%;
+      padding: 17px 0;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(90deg, #FF6B00 0%, #FF2A6E 100%);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.2px;
+      transition: opacity 0.2s;
+      display: block;
+    }
+
+    .cta-btn:hover {
+      opacity: 0.92;
+    }
+
+    .cta-btn:active {
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body>
+  <div class="card-wrapper">
+    <div class="card">
+
+      <!-- Title -->
+      <div class="offer-title">🔥 Limited Time Offer</div>
+
+      <!-- Countdown Timer -->
+      <div class="countdown">
+        <div class="time-digit" id="h1"><span>0</span></div>
+        <div class="time-digit" id="h2"><span>5</span></div>
+        <div class="time-colon">:</div>
+        <div class="time-digit" id="m1"><span>4</span></div>
+        <div class="time-digit" id="m2"><span>5</span></div>
+        <div class="time-colon">:</div>
+        <div class="time-digit" id="s1"><span>5</span></div>
+        <div class="time-digit" id="s2"><span>5</span></div>
+      </div>
+
+      <!-- Savings Badge -->
+      <div class="savings-badge">
+        <div class="savings-dot"></div>
+        <span class="savings-text">You are saving ₹3000 on this exciting deal</span>
+      </div>
+
+      <hr class="divider" />
+
+      <!-- Features List -->
+      <ul class="features">
+        <li><span class="check">✓</span> 100% Data Privacy &amp; Protection</li>
+        <li><span class="check">✓</span> Priority engineer allocation</li>
+        <li><span class="check">✓</span> Offer valid for limited slots</li>
+      </ul>
+
+      <!-- Secure Checkout -->
+      <div class="secure-checkout">100% Secure Checkout</div>
+
+      <hr class="divider" />
+
+      <!-- Pay With -->
+      <div class="pay-label">Pay with:</div>
+      <div class="payment-icons">
+        <!-- VISA -->
+        <div class="payment-chip">
+          <span class="visa-text">VISA</span>
+        </div>
+        <!-- Mastercard -->
+        <div class="payment-chip">
+          <div class="mc-circles">
+            <div class="mc-circle mc-red"></div>
+            <div class="mc-circle mc-orange" style="right:0;left:auto;"></div>
+            <div style="
+              position:absolute;
+              left:50%;
+              transform:translateX(-50%);
+              width:10px;
+              height:24px;
+              background: linear-gradient(90deg, #eb001b 0%, #f79e1b 100%);
+              mix-blend-mode: multiply;
+              opacity:0.85;
+              z-index:2;
+            "></div>
+          </div>
+        </div>
+        <!-- UPI -->
+        <div class="payment-chip">
+          <div class="upi-wrap">
+            <span class="upi-text">UPI</span>
+            <div class="upi-arrow"></div>
+          </div>
+        </div>
+        <!-- Paytm -->
+        <div class="payment-chip">
+          <span class="paytm-text">Pay<span class="paytm-m">tm</span></span>
+        </div>
+      </div>
+
+      <hr class="divider" style="margin-top:18px;" />
+
+      <!-- No Hidden Charges -->
+      <div class="no-hidden">
+        <div class="green-check-circle">
+          <svg viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 6.5L5.2 10L11 3.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="no-hidden-text">No Hidden Charges</span>
+      </div>
+
+      <!-- CTA Button -->
+      <button class="cta-btn">Book Before Time Ends</button>
+
+    </div>
+  </div>
+
+  <script>
+    // Total seconds from 05:45:55
+    let totalSeconds = 5 * 3600 + 45 * 60 + 55;
+
+    function updateTimer() {
+      if (totalSeconds <= 0) {
+        totalSeconds = 0;
+      }
+
+      const h = Math.floor(totalSeconds / 3600);
+      const m = Math.floor((totalSeconds % 3600) / 60);
+      const s = totalSeconds % 60;
+
+      const hStr = String(h).padStart(2, '0');
+      const mStr = String(m).padStart(2, '0');
+      const sStr = String(s).padStart(2, '0');
+
+      document.getElementById('h1').innerHTML = `<span>${hStr[0]}</span>`;
+      document.getElementById('h2').innerHTML = `<span>${hStr[1]}</span>`;
+      document.getElementById('m1').innerHTML = `<span>${mStr[0]}</span>`;
+      document.getElementById('m2').innerHTML = `<span>${mStr[1]}</span>`;
+      document.getElementById('s1').innerHTML = `<span>${sStr[0]}</span>`;
+      document.getElementById('s2').innerHTML = `<span>${sStr[1]}</span>`;
+
+      if (totalSeconds > 0) totalSeconds--;
+    }
+
+    updateTimer();
+    setInterval(updateTimer, 1000);
+  </script>
+</body>
+</html>
